@@ -18,8 +18,8 @@ services:
     restart: unless-stopped
     environment:
       backend_url: http://database:3030
-      sentiment_analyzer_url: http://sentiment:5050
       DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: local-development-only-change-me
     depends_on:
       - database
     ports:
@@ -32,6 +32,7 @@ services:
     command: sh -c "npm install && npm start"
     environment:
       - CHOKIDAR_USEPOLLING=true
+      - HOST=0.0.0.0
     depends_on:
       - django
     ports:
